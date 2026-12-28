@@ -124,6 +124,8 @@ async def orchestrate_store(
     documents: List[Document], batch_size: int = 20, max_concurrency: int = 3
 ) -> List[str]:
 
+    print()
+
     if batch_size <= 0 or max_concurrency <= 0:
         raise ValueError("batch_size and max_concurrency must be positive.")
 
@@ -134,6 +136,8 @@ async def orchestrate_store(
             return await asyncio.to_thread(vector_store.add_documents, batch)
 
     batches = chunk_docs(documents, batch_size)
+
+    print("=" * 20, "Storing documents", "=" * 20)
 
     batch_ids = await asyncio.gather(
         *(add(batch) for batch in batches), return_exceptions=True
@@ -149,13 +153,17 @@ async def orchestrate_store(
 
         ids.extend(result)
 
+    print(f"Total documents stored: {len(ids)}")
+
     return ids
 
 
 async def main():
 
     urls = get_documentation_urls(str(url))
+
     url_batches = chunk_urls(urls)
+
     documents = await orchestrate_fetch(url_batches)
 
     if not documents:
