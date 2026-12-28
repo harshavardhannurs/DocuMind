@@ -1,6 +1,6 @@
 # DocuMind
 
-DocuMind is an AI-powered documentation assistant that uses Retrieval-Augmented Generation (RAG) to provide accurate answers based on specific project documentation. It is currently configured to support **PyTorch documentation**.
+DocuMind is an AI-powered documentation assistant that uses Retrieval-Augmented Generation (RAG) to provide accurate answers based on specific project documentation.
 
 ## Features
 
