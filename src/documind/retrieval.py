@@ -66,8 +66,6 @@ def run_agent(query: str):
 
     for iteration in range(1, MAX_ITERATIONS + 1):
 
-        print(f"\n-----Iteration {iteration}-----")
-
         # --------THOUGHT---------
 
         ai_message = model.invoke(
@@ -78,7 +76,6 @@ def run_agent(query: str):
 
         # --------FINAL ANSWER -------------
         if not tool_calls:
-            print(f"\nFinal Answer: {ai_message.content}")
             return ai_message.content, messages
         # --------EXIT----------------
 
@@ -95,8 +92,6 @@ def run_agent(query: str):
             raise ValueError(f"Tool {tool_name} not found in the tools dictionary.")
 
         content, artifacts = tool_to_use.func(**tool_args)
-
-        print(f"[Tool Result] {content}")
 
         # --------OBSERVATION AND REFLECTION---------
 
