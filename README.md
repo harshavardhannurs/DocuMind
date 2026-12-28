@@ -9,12 +9,14 @@ DocuMind is an AI-powered documentation assistant that uses Retrieval-Augmented 
 -   **Agentic Workflow**: Powered by LangChain agents to intelligently retrieve and synthesize information.
 -   **Streamlit UI**: A clean and simple web interface for interacting with the assistant.
 -   **Automated Content Extraction**: Uses Tavily to extract clean content from documentation webpages.
+-   **Asynchronous Processing**: Leverages Python's `asyncio` for high-performance concurrent content extraction and vector storage.
 
 ## Tech Stack
 
 -   **Framework**: [LangChain](https://github.com/langchain-ai/langchain)
 -   **Vector Database**: [Pinecone](https://www.pinecone.io/)
 -   **Content Extraction**: [Tavily](https://tavily.com/)
+-   **Concurrency**: [Python asyncio](https://docs.python.org/3/library/asyncio.html)
 -   **Embeddings**: HuggingFace (`sentence-transformers/all-MiniLM-L6-v2`)
 -   **LLM**: Qwen 3 (14b) via [Ollama](https://ollama.com/)
 -   **UI**: [Streamlit](https://streamlit.io/)
@@ -59,7 +61,7 @@ DocuMind is an AI-powered documentation assistant that uses Retrieval-Augmented 
 ### Usage
 
 #### 1. Ingest Documentation
-To crawl and index the documentation into Pinecone:
+To crawl and index the documentation into Pinecone (uses `asyncio` for concurrent fetching and storage):
 ```bash
 python src/documind/ingestion.py
 ```
